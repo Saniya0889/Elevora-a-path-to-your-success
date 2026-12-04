@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>ELEVORA | Career Guidance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+:root{--bg:#10101a;--panel:#191927;--panel2:#222237;--purple:#9875ff;--teal:#36d6c5;--text:#f5f3ff;--muted:#aaa7bd;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+body:not([data-role="Student"]) .student-only{display:none!important}
+
+#landing{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 20% 20%,rgba(152,117,255,.18),transparent 45%),radial-gradient(ellipse at 80% 80%,rgba(54,214,197,.12),transparent 45%),var(--bg)}
+.landing-glow{position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(100px);opacity:.25;pointer-events:none}
+.glow1{background:var(--purple);top:5%;left:5%}.glow2{background:var(--teal);bottom:5%;right:5%}
+.brand{font-size:clamp(48px,10vw,90px);font-weight:800;letter-spacing:7px;background:linear-gradient(90deg,#b59aff,#36d6c5);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.tagline{font-size:clamp(15px,3vw,21px);color:var(--muted);margin:15px 0 35px;letter-spacing:1px}
+.landing-desc{max-width:570px;line-height:1.8;color:#c5c2d4;margin:0 auto 35px}
+.primary-btn{background:linear-gradient(100deg,var(--purple),#7557e8);color:#fff;border:0;padding:15px 30px;border-radius:12px;font-weight:700;box-shadow:0 0 25px rgba(152,117,255,.25);transition:.2s;position:relative;overflow:hidden}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 0 35px rgba(152,117,255,.45)}
+.primary-btn:active{transform:scale(.98)}
+.secondary-btn{background:transparent;border:1px solid var(--border);color:var(--text);padding:12px 20px;border-radius:10px}
+.secondary-btn:hover{border-color:var(--purple)}
+.landing-footer{position:absolute;bottom:20px;color:#777489;font-size:12px}
+
+#auth{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:25px;background:radial-gradient(circle at top right,rgba(152,117,255,.15),transparent 45%),var(--bg)}
+.auth-card{width:100%;max-width:460px;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:35px;box-shadow:0 20px 70px rgba(0,0,0,.3)}
+.auth-logo{text-align:center;font-size:30px;font-weight:800;letter-spacing:3px;color:var(--purple);margin-bottom:8px}
+.auth-sub{text-align:center;color:var(--muted);margin-bottom:24px;font-size:13px}
+.auth-card h2{text-align:center;margin-bottom:8px}
+.auth-card .lead{text-align:center;color:var(--muted);font-size:12px;margin-bottom:20px;line-height:1.6}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:8px;color:#c9c6d8;font-size:13px}
+.field input,.field select,.field textarea{width:100%;background:#11111d;border:1px solid var(--border);border-radius:10px;padding:13px;color:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}
+.field select option{background:var(--panel)}
+.field small{display:block;margin-top:6px;color:#777489;font-size:11px}
+.auth-card .primary-btn{width:100%;margin-top:8px}
+.auth-switch{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+.auth-switch a{color:var(--teal);cursor:pointer;font-weight:600}
+.back-link{color:var(--muted);cursor:pointer;font-size:13px;margin-top:20px;text-align:center}
+.admin-link{text-align:center;margin-top:14px;font-size:11px}
+.admin-link a{color:#777489;cursor:pointer}
+.admin-link a:hover{color:var(--teal)}
+.scroll-form{max-height:58vh;overflow-y:auto;padding-right:6px}
+
+.demo-overlay{position:fixed;inset:0;background:rgba(5,5,12,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
+.demo-box{width:100%;max-width:430px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:0 20px 70px rgba(0,0,0,.5)}
+.demo-box h3{font-size:19px;margin-bottom:6px}
+.demo-box>p{color:var(--muted);font-size:12px;margin-bottom:18px;line-height:1.6}
+.demo-card{background:linear-gradient(160deg,rgba(152,117,255,.14),rgba(54,214,197,.06));border:1px solid rgba(152,117,255,.3);border-radius:14px;padding:16px;margin-bottom:11px}
+.demo-card .role{color:var(--teal);font-size:14px;font-weight:700;margin-bottom:8px}
+.demo-card code{display:block;font-size:12px;background:rgba(0,0,0,.28);border-radius:8px;padding:8px 10px;margin:6px 0;color:#d8ccff;word-break:break-all}
+.demo-card .small-btn{margin-top:12px;width:100%;padding:13px;font-size:13px;font-weight:700;color:#fff;border:0;background:linear-gradient(100deg,var(--purple),#7557e8)}
+.demo-other{width:100%;margin-top:6px;color:var(--teal);border:1px dashed rgba(54,214,197,.5)}
+
+.role-tabs{display:flex;gap:10px;margin-bottom:24px}
+.role-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 6px;border-radius:14px;font-size:12px;font-weight:600;background:linear-gradient(160deg,#1c1c2e,#13131f);border:1px solid var(--border);color:var(--muted);transition:.2s}
+.role-tab i{font-size:22px;color:var(--purple)}
+.role-tab:hover{transform:translateY(-3px);color:#fff;border-color:var(--purple)}
+.role-tab.active{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--purple),#6c4fe0 60%,#3fc9c0);box-shadow:0 8px 26px rgba(152,117,255,.4)}
+.role-tab.active i{color:#fff}
+
+#app{min-height:100vh;display:flex}
+.sidebar{width:245px;background:#151522;border-right:1px solid var(--border);padding:25px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.side-logo{font-size:25px;font-weight:800;letter-spacing:3px;color:var(--purple);padding:5px 12px 30px}
+.side-label{color:#777489;font-size:10px;font-weight:700;letter-spacing:2px;padding:10px 12px}
+.nav-btn{width:100%;text-align:left;background:transparent;border:0;color:#aaa7bd;padding:13px 12px;border-radius:10px;margin:3px 0;font-size:13px;transition:.2s}
+.nav-btn i{margin-right:11px;font-size:16px}
+.nav-btn:hover,.nav-btn.active{color:#fff;background:rgba(152,117,255,.16)}
+.nav-btn.active{border-left:3px solid var(--purple)}
+.sidebar-bottom{margin-top:auto}
+.main-area{flex:1;min-width:0}
+.topbar{height:75px;padding:0 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:rgba(25,25,39,.7)}
+.topbar h3{font-size:17px}
+.user-info{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.badge{background:rgba(152,117,255,.18);color:#c7b8ff;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--teal));display:grid;place-items:center;color:#fff;font-weight:700}
+.mobile-menu{display:none;background:none;color:#fff;border:0;font-size:23px}
+.content{padding:30px;max-width:1450px;margin:auto}
+.page{display:none}.page.active{display:block}
+.page-heading{margin-bottom:25px}
+.page-heading h1{font-size:26px;margin-bottom:8px}
+.page-heading p{color:var(--muted);font-size:13px;line-height:1.6}
+.gradient-text{color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.stat-card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
+.stat-card{min-height:135px}
+.stat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:15px;background:rgba(152,117,255,.15);color:var(--purple)}
+.stat-card h2{font-size:27px;margin-bottom:5px}
+.stat-card p{font-size:12px;color:var(--muted)}
+.panel{margin-top:20px}
+.panel h3{font-size:16px;margin-bottom:17px}
+.panel p{color:var(--muted);font-size:13px;line-height:1.7}
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.small-btn{background:rgba(152,117,255,.16);color:#c7b8ff;border:1px solid rgba(152,117,255,.2);border-radius:9px;padding:9px 13px;font-size:12px;font-weight:600;transition:.2s}
+.small-btn:hover{background:rgba(152,117,255,.3);transform:translateY(-2px)}
+.small-btn:disabled{opacity:.5;cursor:default;transform:none}
+.danger-btn{background:rgba(255,90,110,.12);color:#ff8795;border-color:rgba(255,90,110,.2)}
+.danger-btn:hover{background:rgba(255,90,110,.22)}
+.ok-btn{background:rgba(54,214,197,.14);color:var(--teal);border-color:rgba(54,214,197,.3)}
+.teal{color:var(--teal)}.purple{color:var(--purple)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border-bottom:0}
+.item strong{font-size:13px}
+.item small{display:block;color:var(--muted);margin-top:5px;font-size:11px;line-height:1.5}
+.item-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.empty{color:var(--muted);font-size:13px;padding:18px 0}
+.progress{height:7px;background:#303044;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--teal));border-radius:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inline-form{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}
+.inline-form input,.inline-form select{flex:1;min-width:130px;background:#11111d;color:#fff;border:1px solid var(--border);border-radius:9px;padding:11px}
+.inline-form select option{background:var(--panel)}
+.tag{display:inline-block;background:rgba(54,214,197,.1);color:var(--teal);padding:5px 9px;border-radius:20px;font-size:10px;margin:6px 6px 0 0}
+.tag.warn{background:rgba(255,190,70,.12);color:#ffcb6b}
+.tag.bad{background:rgba(255,90,110,.12);color:#ff8795}
+.tag.rec{background:rgba(152,117,255,.2);color:#c7b8ff}
+.note{background:rgba(54,214,197,.08);border:1px solid rgba(54,214,197,.18);border-radius:12px;padding:15px;color:#b9eee8;font-size:12px;line-height:1.7;margin-top:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{display:flex;align-items:center;gap:8px;background:#11111d;border:1px solid var(--border);border-radius:30px;padding:6px 8px 6px 13px;font-size:12px}
+.chip.have{border-color:rgba(54,214,197,.4);color:var(--teal);padding-right:13px}
+.chip button{background:rgba(152,117,255,.2);color:#c7b8ff;border:0;border-radius:50%;width:22px;height:22px;font-size:13px}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:750px){
+#app{display:block}
+.sidebar{position:fixed;z-index:20;left:-260px;top:0;bottom:0;transition:.25s;width:245px}
+.sidebar.open{left:0}
+.mobile-menu{display:block}
+.topbar{padding:0 17px}
+.content{padding:20px 15px}
+.two-col,.form-row{grid-template-columns:1fr}
+.grid{gap:10px}
+.stat-card{padding:15px}.stat-card h2{font-size:22px}
+.auth-card{padding:25px 20px}
+}
+</style>
+</head>
+<body data-role="">
+
+<!-- LANDING -->
+<section id="landing">
+  <div class="landing-glow glow1"></div><div class="landing-glow glow2"></div>
+  <div style="position:relative;z-index:1">
+    <div class="tag"><i class="bi bi-stars"></i> YOUR FUTURE STARTS HERE</div>
+    <h1 class="brand">ELEVORA</h1>
+    <p class="tagline">Elevating Your Career and Potential</p>
+    <p class="landing-desc">Discover your strengths, identify skill gaps, explore career opportunities and take meaningful steps towards your dream career.</p>
+    <button type="button" class="primary-btn" onclick="showAuth()">Get Started <i class="bi bi-arrow-right"></i></button>
+  </div>
+  <div class="landing-footer">© 2026 ELEVORA · BUILD YOUR FUTURE</div>
+</section>
+
+<!-- AUTH -->
+<section id="auth" class="hidden">
+  <div class="auth-card">
+    <div class="auth-logo">ELEVORA</div>
+    <p class="auth-sub">Elevating Your Career and Potential</p>
+
+    <div class="role-tabs" id="roleTabs">
+      <button type="button" class="role-tab active" data-role="Student" onclick="selectRole('Student')"><i class="bi bi-mortarboard"></i>Student</button>
+      <button type="button" class="role-tab" data-role="Company" onclick="selectRole('Company')"><i class="bi bi-building"></i>Company</button>
+    </div>
+
+    <!-- login -->
+    <div id="loginForm">
+      <h2>Welcome Back!</h2>
+      <div class="field"><label>Email Address</label><input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="username"></div>
+      <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password"></div>
+      <button type="button" class="primary-btn" onclick="login()">Login <i class="bi bi-arrow-right"></i></button>
+      <p class="auth-switch" id="switchToSignup">Don't have an account? <a onclick="toggleAuth('signup')">Sign Up</a></p>
+    </div>
+
+    <!-- student signup -->
+    <div id="signupForm" class="hidden">
+      <h2>Create Student Account</h2>
+      <div class="field"><label>Full Name</label><input type="text" id="signupName" maxlength="60" placeholder="Enter your name"></div>
+      <div class="field"><label>Email Address</label><input type="email" id="signupEmail" maxlength="100" placeholder="Enter your email" autocomplete="username"></div>
+      <div class="field"><label>Password</label><input type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password"><small>At least 8 characters with a letter and a number.</small></div>
+      <button type="button" class="primary-btn" onclick="signup()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a onclick="toggleAuth('login')">Login</a></p>
+    </div>
+
+    <!-- company registration request -->
+    <div id="companyForm" class="hidden">
+      <h2>Company Registration</h2>
+      <p class="lead">Your request will be reviewed by the ELEVORA admin. You can log in only after approval.</p>
+      <div class="scroll-form">
+        <div class="field"><label>Company Name *</label><input id="cName" maxlength="80"></div>
+        <div class="field"><label>Official Company Email *</label><input type="email" id="cEmail" maxlength="100" placeholder="name@yourcompany.com" autocomplete="username"><small>Free emails (Gmail, Yahoo, etc.) are not accepted.</small></div>
+        <div class="field"><label>Password *</label><input type="password" id="cPass" autocomplete="new-password"><small>At least 8 characters with a letter and a number.</small></div>
+        <div class="field"><label>Company Website *</label><input id="cWebsite" maxlength="120" placeholder="https://yourcompany.com"></div>
+        <div class="field"><label>GST Number or CIN *</label><input id="cReg" maxlength="21" placeholder="15-character GSTIN or 21-character CIN"></div>
+        <div class="field"><label>Contact Person *</label><input id="cContact" maxlength="60"></div>
+        <div class="field"><label>Contact Phone *</label><input id="cPhone" maxlength="15" placeholder="10-digit mobile number"></div>
+        <div class="field"><label>LinkedIn Company Page *</label><input id="cLinkedin" maxlength="150" placeholder="https://www.linkedin.com/company/..."></div>
+        <div class="field"><label>About the Company *</label><textarea id="cDesc" rows="3" maxlength="400" placeholder="What does your company do? (min 30 characters)"></textarea></div>
+      </div>
+      <button type="button" class="primary-btn" onclick="submitCompanyRequest()">Submit Registration Request</button>
+      <p class="auth-switch">Already approved? <a onclick="toggleAuth('login')">Login</a></p>
+    </div>
+
+    <!-- admin login -->
+    <div id="adminForm" class="hidden">
+      <h2>Admin Login</h2>
+      <p class="lead">Restricted area. Authorised administrator only.</p>
+      <div class="field"><label>Admin Email</label><input type="email" id="adminEmail" autocomplete="username"></div>
+      <div class="field"><label>Password</label><input type="password" id="adminPassword" autocomplete="current-password"></div>
+      <button type="button" class="primary-btn" onclick="adminLogin()">Admin Login <i class="bi bi-shield-lock"></i></button>
+      <p class="auth-switch"><a onclick="toggleAuth('login')">Back to normal login</a></p>
+    </div>
+
+    <div class="admin-link" id="adminLink"><a onclick="toggleAuth('admin')"><i class="bi bi-shield-lock"></i> Admin access</a></div>
+    <div class="back-link" onclick="showLanding()"><i class="bi bi-arrow-left"></i> Back to home</div>
+  </div>
+</section>
+
+<!-- INFO POPUP -->
+<div id="infoPopup" class="demo-overlay hidden" onclick="if(event.target===this)closeInfo()">
+  <div class="demo-box" style="text-align:center">
+    <div style="font-size:46px;color:var(--teal)" id="infoIcon"><i class="bi bi-send-check"></i></div>
+    <h3 id="infoTitle" style="margin:10px 0 8px">Done</h3>
+    <p id="infoMsg" style="margin-bottom:18px"></p>
+    <button type="button" class="primary-btn" style="width:100%" onclick="closeInfo()">OK</button>
+  </div>
+</div>
+
+<!-- APP -->
+<section id="app" class="hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-logo">ELEVORA</div>
+    <div class="side-label">MAIN MENU</div>
+    <button class="nav-btn" data-page="dashboard" data-roles="Student" onclick="go('dashboard')"><i class="bi bi-grid"></i> Dashboard</button>
+    <button class="nav-btn" data-page="profile" data-roles="Student,Company" onclick="go('profile')"><i class="bi bi-person"></i> My Profile</button>
+    <button class="nav-btn" data-page="skills" data-roles="Student" onclick="go('skills')"><i class="bi bi-lightning"></i> My Skills</button>
+    <button class="nav-btn" data-page="roadmap" data-roles="Student" onclick="go('roadmap')"><i class="bi bi-signpost-split"></i> Career Roadmap</button>
+    <button class="nav-btn" data-page="jobs" data-roles="Student" onclick="go('jobs')"><i class="bi bi-briefcase"></i> Explore Jobs</button>
+    <button class="nav-btn" data-page="resume" data-roles="Student" onclick="go('resume')"><i class="bi bi-file-earmark-text"></i> Resume Review</button>
+    <button class="nav-btn" data-page="company" data-roles="Company" onclick="go('company')"><i class="bi bi-building"></i> Company Portal</button>
+    <button class="nav-btn" data-page="admin" data-roles="Admin" onclick="go('admin')"><i class="bi bi-shield-check"></i> Admin Panel <span class="badge hidden" id="pendBadge" style="margin-left:6px">0</span></button>
+    <div class="sidebar-bottom">
+      <div class="side-label">ACCOUNT</div>
+      <button class="nav-btn" onclick="logout()"><i class="bi bi-box-arrow-left"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:13px">
+        <button class="mobile-menu" onclick="toggleSidebar()" aria-label="Menu"><i class="bi bi-list"></i></button>
+        <h3 id="topTitle">Dashboard</h3>
+      </div>
+      <div class="user-info"><span id="topUser">Welcome</span><span class="badge" id="roleBadge">STUDENT</span><div class="avatar" id="avatar">E</div></div>
+    </header>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section class="page" id="dashboard">
+        <div class="page-heading"><h1>Welcome back, <span class="gradient-text" id="welcomeName">Student</span>! 👋</h1><p>Here's an overview of your career development journey.</p></div>
+        <div class="grid">
+          <div class="stat-card"><div class="stat-icon"><i class="bi bi-lightning-charge"></i></div><h2 id="statSkills">0</h2><p>Skills Added</p></div>
+          <div class="stat-card"><div class="stat-icon"><i class="bi bi-check2-circle"></i></div><h2 id="statTasks">0</h2><p>Tasks Completed</p></div>
+          <div class="stat-card"><div class="stat-icon"><i class="bi bi-briefcase"></i></div><h2 id="statJobs">0</h2><p>Available Jobs</p></div>
+          <div class="stat-card"><div class="stat-icon"><i class="bi bi-send"></i></div><h2 id="statApplied">0</h2><p>Applications</p></div>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3><i class="bi bi-graph-up-arrow purple"></i> Your Career Progress</h3>
+            <p id="dashInterest">Complete your career roadmap tasks to make progress.</p>
+            <div style="display:flex;justify-content:space-between;margin-top:20px;font-size:13px"><span>Roadmap completion</span><strong class="teal" id="progressText">0%</strong></div>
+            <div class="progress"><span id="progressBar" style="width:0%"></span></div>
+            <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:13px"><span>Skill match for your interest</span><strong class="teal" id="gapText">0%</strong></div>
+            <div class="progress"><span id="gapBar" style="width:0%"></span></div>
+            <div class="action-row"><button class="small-btn" onclick="go('roadmap')">View Roadmap <i class="bi bi-arrow-right"></i></button></div>
+          </div>
+          <div class="panel">
+            <h3><i class="bi bi-stars purple"></i> Quick Actions</h3>
+            <p>Take the next step towards your dream career.</p>
+            <div class="action-row">
+              <button class="small-btn" onclick="go('skills')">Add Skills</button>
+              <button class="small-btn" onclick="go('jobs')">Find Jobs</button>
+              <button class="small-btn" onclick="go('resume')">Review Resume</button>
+              <button class="small-btn" onclick="go('profile')">Edit Profile</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel"><h3><i class="bi bi-calendar-check purple"></i> Recent Roadmap Tasks</h3><div id="dashboardTasks"></div></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page" id="profile">
+        <div class="page-heading"><h1>My Profile</h1><p>Manage your personal information.</p></div>
+        <div class="panel">
+          <div class="form-row">
+            <div class="field"><label>Full Name</label><input id="profileName" maxlength="60"></div>
+            <div class="field"><label>Email Address (cannot be changed)</label><input id="profileEmail" readonly></div>
+            <div class="field student-only"><label>Education</label><input id="profileEducation" maxlength="60" placeholder="e.g. BCA"></div>
+            <div class="field student-only"><label>College / University</label><input id="profileCollege" maxlength="80"></div>
+            <div class="field student-only"><label>Career Interest</label>
+              <select id="profileInterest" onchange="changeInterest()"></select></div>
+            <div class="field student-only"><label>Location</label><input id="profileLocation" maxlength="60" placeholder="Your city"></div>
+          </div>
+          <button class="primary-btn" onclick="saveProfile()">Save Profile</button>
+        </div>
+        <div class="student-only">
+          <div class="panel"><h3><i class="bi bi-lightning purple"></i> Recommended Skills for Your Interest</h3><div id="profSkillSuggest"></div></div>
+          <div class="panel"><h3><i class="bi bi-signpost-split purple"></i> Suggested Roadmap Tasks</h3><div id="profTaskSuggest"></div></div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="page" id="skills">
+        <div class="page-heading"><h1>My Skills</h1><p>Add your skills and track your proficiency level.</p></div>
+        <div class="panel">
+          <h3>Skill Gap Analysis</h3><div id="gapPanel"></div>
+        </div>
+        <div class="panel"><h3>Recommended Skills</h3><div id="skillSuggest"></div></div>
+        <div class="panel">
+          <h3>Add a New Skill</h3>
+          <div class="inline-form">
+            <input id="skillName" maxlength="40" placeholder="Enter skill name">
+            <select id="skillLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+            <button class="primary-btn" onclick="addSkill()">Add Skill</button>
+          </div>
+          <div id="skillList"></div>
+        </div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section class="page" id="roadmap">
+        <div class="page-heading"><h1>Career Roadmap</h1><p>Plan your learning journey and track your achievements.</p></div>
+        <div class="panel"><h3>Suggested Tasks for Your Interest</h3><div id="taskSuggest"></div></div>
+        <div class="panel">
+          <h3>Add a Roadmap Task</h3>
+          <div class="inline-form"><input id="taskName" maxlength="100" placeholder="e.g. Learn HTML and CSS"><button class="primary-btn" onclick="addTask()">Add Task</button></div>
+          <div id="taskList"></div>
+        </div>
+      </section>
+
+      <!-- JOBS -->
+      <section class="page" id="jobs">
+        <div class="page-heading"><h1>Explore Opportunities</h1><p>Jobs matching your career interest are shown first.</p></div>
+        <div class="panel">
+          <div class="inline-form">
+            <input id="jobSearch" placeholder="Search job title or company..." oninput="renderJobs()">
+            <select id="jobFilter" onchange="renderJobs()"><option value="All">All Types</option><option>Internship</option><option>Full-time</option></select>
+          </div>
+          <div id="jobList"></div>
+        </div>
+      </section>
+
+      <!-- RESUME -->
+      <section class="page" id="resume">
+        <div class="page-heading"><h1>Resume Reviewer</h1><p>Check how well your resume covers keywords for your career interest.</p></div>
+        <div class="panel">
+          <h3>Paste Your Resume Content</h3>
+          <div class="field"><textarea id="resumeText" rows="9" maxlength="8000" placeholder="Paste your resume text here..."></textarea></div>
+          <button class="primary-btn" onclick="reviewResume()">Analyse Resume</button>
+          <div id="resumeResult"></div>
+          <div class="note">Basic keyword-based check, not an AI-powered resume assessment.</div>
+        </div>
+      </section>
+
+      <!-- COMPANY -->
+      <section class="page" id="company">
+        <div class="page-heading"><h1>Company Portal</h1><p>Publish opportunities and connect with candidates.</p></div>
+        <div class="panel">
+          <h3>Post a New Opportunity</h3>
+          <div class="form-row">
+            <div class="field"><label>Job Title</label><input id="newJobTitle" maxlength="80" placeholder="e.g. Frontend Developer"></div>
+            <div class="field"><label>Company Name</label><input id="newJobCompany" readonly></div>
+            <div class="field"><label>Job Type</label><select id="newJobType"><option>Internship</option><option>Full-time</option></select></div>
+            <div class="field"><label>Field / Category</label><select id="newJobInterest"></select></div>
+            <div class="field"><label>Location</label><input id="newJobLocation" maxlength="60" placeholder="e.g. Ahmedabad / Remote"></div>
+          </div>
+          <button class="primary-btn" onclick="postJob()">Publish Job</button>
+        </div>
+        <div class="panel"><h3>Your Published Opportunities</h3><div id="companyJobs"></div></div>
+      </section>
+
+      <!-- ADMIN -->
+      <section class="page" id="admin">
+        <div class="page-heading"><h1>Admin Panel</h1><p>Review company requests and manage the platform.</p></div>
+        <div class="grid">
+          <div class="stat-card"><div class="stat-icon"><i class="bi bi-people"></i></div><h2 id="adminUsers">0</h2><p>Registered Users</p></div>
+          <div class="stat-card"><div class="stat-icon"><i class="bi bi-hourglass-split"></i></div><h2 id="adminPending">0</h2><p>Pending Company Requests</p></div>
+          <div class="stat-card"><div class="stat-icon"><i class="bi bi-briefcase"></i></div><h2 id="adminJobs">0</h2><p>Listed Jobs</p></div>
+          <div class="stat-card"><div class="stat-icon"><i class="bi bi-send"></i></div><h2 id="adminApps">0</h2><p>Applications</p></div>
+        </div>
+        <div class="panel"><h3><i class="bi bi-hourglass-split purple"></i> Pending Company Requests</h3><div id="pendingList"></div></div>
+        <div class="panel"><h3><i class="bi bi-building-check purple"></i> Approved Companies</h3><div id="approvedList"></div></div>
+        <div class="panel"><h3><i class="bi bi-briefcase purple"></i> All Job Listings</h3><div id="adminJobList"></div></div>
+        <div class="panel">
+          <h3>Platform Data</h3>
+          <p>Data is stored in this browser only. Use "Clear All Data" to wipe it.</p>
+          <div class="action-row"><button class="small-btn danger-btn" onclick="resetAll()">Clear All Data</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</section>
+
+<script>
+"use strict";
+/* =====================================================================
+   ELEVORA - CONFIGURATION
+   ADMIN: only this email + password can open the Admin Panel.
+   The password is stored as a PBKDF2 hash, never as plain text.
+   Admin login is set to saniya59@gmail.com (password is stored only as a hash below).
+   To make your own hash, open this page, press F12, paste in Console:
+     (async()=>{const e="your@email.com",p="YourStrongPassword";
+     const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);
+     const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("elevora|"+e.toLowerCase()),iterations:150000,hash:"SHA-256"},k,256);
+     console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""))})()
+   Then paste the printed value into ADMIN_HASH and your email into ADMIN_EMAIL.
+   ===================================================================== */
+const ADMIN_EMAIL = "saniya59@gmail.com";
+const ADMIN_HASH  = "3c52827386c806c9b1d8dd41430d967091ca76b7697a5482288ca504fc909dce";
+const IDLE_MINUTES = 30;
+
+/* ---------- Career interests: skills, tasks, resume keywords ---------- */
+const INTERESTS = {
+"Web Development":{skills:["HTML","CSS","JavaScript","React","Git","Responsive Design"],tasks:["Learn HTML and CSS fundamentals","Build 3 responsive web pages","Learn JavaScript and DOM","Create a personal portfolio website"],kw:["html","css","javascript","react","git","responsive","portfolio"]},
+"Data Science / Analytics":{skills:["Python","SQL","Excel","Statistics","Pandas","Data Visualization"],tasks:["Learn Python basics","Practice SQL queries on a sample database","Analyse a public dataset with Pandas","Build a dashboard with charts"],kw:["python","sql","excel","statistics","pandas","visualization","tableau","power bi"]},
+"UI/UX Design":{skills:["Figma","Wireframing","User Research","Prototyping","Color Theory","Typography"],tasks:["Learn Figma basics","Redesign a popular app screen","Create a wireframe and prototype","Build a UX case study for your portfolio"],kw:["figma","wireframe","prototype","user research","usability","ux","ui"]},
+"Cyber Security":{skills:["Networking","Linux","Ethical Hacking","Cryptography","Wireshark","Security Fundamentals"],tasks:["Learn networking and the OSI model","Practise Linux command line","Complete beginner CTF challenges","Study OWASP Top 10"],kw:["network","linux","security","cryptography","wireshark","*****","owasp"]},
+"Digital Marketing":{skills:["SEO","Social Media Marketing","Content Writing","Google Analytics","Email Marketing","Canva"],tasks:["Learn SEO basics","Run a small social media campaign","Write 5 blog posts","Get Google Analytics certification"],kw:["seo","social media","content","analytics","campaign","email marketing","canva"]},
+"Mobile App Development":{skills:["Java","Kotlin","Flutter","Android Studio","Firebase","REST APIs"],tasks:["Set up Android Studio or Flutter","Build a simple to-do app","Connect an app to Firebase","Publish a demo app (APK)"],kw:["android","kotlin","flutter","java","firebase","api","mobile"]},
+"Cloud / DevOps":{skills:["Linux","Docker","AWS","Git","CI/CD","Kubernetes"],tasks:["Learn Linux and shell scripting","Containerise an app with Docker","Deploy a site on AWS free tier","Build a CI/CD pipeline"],kw:["docker","aws","linux","ci/cd","kubernetes","cloud","devops","git"]},
+"AI / Machine Learning":{skills:["Python","NumPy","Machine Learning","TensorFlow","Mathematics","Scikit-learn"],tasks:["Learn Python and NumPy","Complete a beginner ML course","Train a simple classifier","Publish an ML project on GitHub"],kw:["python","machine learning","tensorflow","numpy","scikit","neural","model"]},
+"Business Analyst":{skills:["Excel","SQL","Requirement Gathering","Communication","Power BI","Documentation"],tasks:["Learn Excel formulas and pivot tables","Practise writing requirement documents","Learn basic SQL","Create a sample business report"],kw:["excel","sql","requirement","stakeholder","power bi","documentation","communication"]},
+"Software Testing / QA":{skills:["Manual Testing","Selenium","Test Cases","Bug Reporting","SQL","JIRA"],tasks:["Learn testing fundamentals","Write test cases for a sample website","Automate tests with Selenium","Practise bug reports in JIRA"],kw:["testing","selenium","test case","bug","jira","automation","qa"]},
+"Game Development":{skills:["C#","Unity","C++","Game Design","3D Math","Blender"],tasks:["Install Unity and finish a starter tutorial","Build a simple 2D game","Learn C# basics","Publish a game on itch.io"],kw:["unity","c#","c++","game","blender","gameplay","3d"]}
+};
+const INTEREST_NAMES = Object.keys(INTERESTS);
+const COMMON_KW = ["communication","teamwork","project","problem solving","internship","education"];
+const FREE_MAIL = ["gmail.com","yahoo.com","yahoo.in","outlook.com","hotmail.com","live.com","rediffmail.com","aol.com","icloud.com","proton.me","protonmail.com","mail.com","ymail.com"];
+
+/* ---------- storage ---------- */
+const KEY = "elevoraData";
+let data = loadData();
+let currentUser = null, currentRole = "", selectedRole = "Student", idleTimer = null;
+
+function blank(){ return {users:[],requests:[],jobs:[],applied:[],udata:{}}; }
+function loadData(){
+  try{
+    const p = JSON.parse(localStorage.getItem(KEY) || "null");
+    if(p && typeof p === "object"){
+      const b = blank();
+      for(const k in b) if(Array.isArray(b[k]) ? Array.isArray(p[k]) : (p[k] && typeof p[k]==="object")) b[k]=p[k];
+      return b;
+    }
+  }catch(e){}
+  return blank();
+}
+function saveData(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
+function makeId(){ return Date.now()*1000 + Math.floor(Math.random()*1000); }
+function esc(v){ return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function val(id){ return document.getElementById(id).value.trim(); }
+function el(id){ return document.getElementById(id); }
+
+/* ---------- security helpers ---------- */
+/* Pure-JS PBKDF2-SHA256 fallback: used when crypto.subtle is unavailable (page opened over plain http or inside a sandbox) */
+const SHA_K=[],SHA_IV=[];
+(function(){var n=2,c=0;while(SHA_K.length<64){var p=true;for(var i=2;i*i<=n;i++)if(n%i===0){p=false;break}
+ if(p){SHA_K.push(Math.floor((Math.cbrt(n)%1)*4294967296)>>>0);if(SHA_IV.length<8)SHA_IV.push(Math.floor((Math.sqrt(n)%1)*4294967296)>>>0);}n++;}})();
+function ror(x,n){return (x>>>n)|(x<<(32-n));}
+function shaCore(bytes,H,pre,fin){
+  var l=bytes.length,tot=l+pre,padLen=fin?(((l+9+63)>>6)<<6):l,buf=new Uint8Array(padLen);
+  buf.set(bytes);
+  var dv=new DataView(buf.buffer);
+  if(fin){buf[l]=0x80;dv.setUint32(padLen-4,(tot*8)>>>0);dv.setUint32(padLen-8,Math.floor(tot*8/4294967296));}
+  var h=H.slice(),w=new Uint32Array(64);
+  for(var o=0;o<padLen;o+=64){
+    var i;for(i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+    for(i=16;i<64;i++){var s0=ror(w[i-15],7)^ror(w[i-15],18)^(w[i-15]>>>3),s1=ror(w[i-2],17)^ror(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+    var a=h[0],b=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],hh=h[7];
+    for(i=0;i<64;i++){
+      var t1=(hh+(ror(e,6)^ror(e,11)^ror(e,25))+((e&f)^(~e&g))+SHA_K[i]+w[i])>>>0;
+      var t2=((ror(a,2)^ror(a,13)^ror(a,22))+((a&b)^(a&c)^(b&c)))>>>0;
+      hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    h[0]=(h[0]+a)>>>0;h[1]=(h[1]+b)>>>0;h[2]=(h[2]+c)>>>0;h[3]=(h[3]+d)>>>0;h[4]=(h[4]+e)>>>0;h[5]=(h[5]+f)>>>0;h[6]=(h[6]+g)>>>0;h[7]=(h[7]+hh)>>>0;
+  }
+  return h;
+}
+function shaBytes(h){var o=new Uint8Array(32),dv=new DataView(o.buffer);for(var i=0;i<8;i++)dv.setUint32(i*4,h[i]);return o;}
+function pbkdf2Js(pwBytes,saltBytes,iters){
+  var key=new Uint8Array(64);
+  if(pwBytes.length>64)key.set(shaBytes(shaCore(pwBytes,SHA_IV,0,true)));else key.set(pwBytes);
+  var ip=new Uint8Array(64),op=new Uint8Array(64);
+  for(var i=0;i<64;i++){ip[i]=key[i]^0x36;op[i]=key[i]^0x5c;}
+  var Hi=shaCore(ip,SHA_IV,0,false),Ho=shaCore(op,SHA_IV,0,false);
+  function hmac(m){return shaBytes(shaCore(shaBytes(shaCore(m,Hi,64,true)),Ho,64,true));}
+  var m0=new Uint8Array(saltBytes.length+4);m0.set(saltBytes);m0[m0.length-1]=1;
+  var U=hmac(m0),T=U.slice();
+  for(var n=1;n<iters;n++){U=hmac(U);for(var j=0;j<32;j++)T[j]^=U[j];}
+  return Array.from(T).map(function(x){return x.toString(16).padStart(2,"0");}).join("");
+}
+async function hashPw(pw, email){
+  const enc = new TextEncoder(), salt = enc.encode("elevora|"+email.toLowerCase());
+  if(window.crypto && window.crypto.subtle){
+    try{
+      const k = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+      const b = await crypto.subtle.deriveBits({name:"PBKDF2", salt:salt, iterations:150000, hash:"SHA-256"}, k, 256);
+      return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");
+    }catch(e){}
+  }
+  return pbkdf2Js(enc.encode(pw), salt, 150000);
+}
+function strongPw(p){ return p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p); }
+function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+function lockState(k){ try{ return JSON.parse(localStorage.getItem("elv_lock_"+k)) || {c:0,u:0}; }catch(e){ return {c:0,u:0}; } }
+function isLocked(k){
+  const s = lockState(k);
+  if(Date.now() < s.u){ alert("Too many failed attempts. Try again in " + Math.ceil((s.u-Date.now())/1000) + " seconds."); return true; }
+  return false;
+}
+function failLogin(k){
+  const s = lockState(k); s.c++;
+  if(s.c >= 5){ s.u = Date.now() + 120000; s.c = 0; }
+  try{ localStorage.setItem("elv_lock_"+k, JSON.stringify(s)); }catch(e){}
+}
+function clearFails(k){ try{ localStorage.removeItem("elv_lock_"+k); }catch(e){} }
+
+/* ---------- per-user data ---------- */
+function ud(email){
+  email = (email||"").toLowerCase();
+  if(!data.udata[email]) data.udata[email] = {profile:{education:"",college:"",interest:"",location:""},skills:[],tasks:[]};
+  return data.udata[email];
+}
+function me(){ return currentUser ? ud(currentUser.email) : null; }
+function myInterest(){ const m = me(); return m && INTERESTS[m.profile.interest] ? m.profile.interest : ""; }
+
+/* ---------- cleanup of data left by earlier test versions ---------- */
+function cleanData(){
+  const old = ["student@elevora.com","company@elevora.com"];
+  data.users = data.users.filter(function(u){ delete u.password; return !!u.hash && old.indexOf(u.email) < 0; });
+  old.forEach(function(e){ delete data.udata[e]; });
+  data.jobs = data.jobs.filter(function(j){ return j.owner !== "demo" && j.owner !== "system"; });
+  data.applied = data.applied.filter(function(a){ return old.indexOf(a.email) < 0; });
+  saveData();
+}
+
+/* ---------- one ready-made student and one approved company (created only if missing) ---------- */
+async function seedAccounts(){
+  const st = {name:"Priya Patel", email:"priya.patel@gmail.com", pw:"Priya1234"};
+  const co = {name:"Nexora Technologies", email:"hr@nexoratech.in", pw:"Nexora1234"};
+  if(!data.users.some(function(u){return u.email===st.email;})){
+    data.users.push({id:makeId(), name:st.name, email:st.email, hash:await hashPw(st.pw,st.email), role:"Student"});
+  }
+  if(!data.users.some(function(u){return u.email===co.email;})){
+    const h = await hashPw(co.pw, co.email);
+    data.users.push({id:makeId(), name:co.name, email:co.email, hash:h, role:"Company"});
+    data.requests.push({id:makeId(), name:co.name, email:co.email, hash:h, site:"https://nexoratech.in", reg:"24AABCN4521K1Z5", regType:"GSTIN", contact:"Amit Desai", phone:"9825012345", linkedin:"https://www.linkedin.com/company/nexora-technologies", desc:"Nexora Technologies is a software services company building web and mobile products for clients.", domainMatch:true, status:"approved", reason:"", date:new Date().toLocaleDateString()});
+  }
+  saveData();
+}
+
+/* ---------- navigation ---------- */
+function showOnly(id){ ["landing","auth","app"].forEach(function(s){ el(s).classList.toggle("hidden", s!==id); }); }
+function showLanding(){ showOnly("landing"); }
+function showAuth(){ showOnly("auth"); toggleAuth("login"); }
+function toggleAuth(mode){
+  const isStudent = selectedRole === "Student";
+  el("loginForm").classList.toggle("hidden", mode!=="login");
+  el("signupForm").classList.toggle("hidden", !(mode==="signup" && isStudent));
+  el("companyForm").classList.toggle("hidden", !(mode==="signup" && !isStudent));
+  el("adminForm").classList.toggle("hidden", mode!=="admin");
+  el("roleTabs").classList.toggle("hidden", mode==="admin");
+  el("adminLink").classList.toggle("hidden", mode==="admin");
+  el("switchToSignup").innerHTML = isStudent
+    ? 'Don\'t have an account? <a onclick="toggleAuth(\'signup\')">Sign Up</a>'
+    : 'New company? <a onclick="toggleAuth(\'signup\')">Request registration</a>';
+}
+function selectRole(role){
+  selectedRole = role;
+  document.querySelectorAll(".role-tab").forEach(function(t){ t.classList.toggle("active", t.dataset.role===role); });
+  const onSignup = !el("signupForm").classList.contains("hidden") || !el("companyForm").classList.contains("hidden");
+  toggleAuth(onSignup ? "signup" : "login");
+}
+
+/* ---------- info popup ---------- */
+let infoAfter = null;
+function showInfo(title, msg, icon, after){
+  el("infoTitle").textContent = title; el("infoMsg").textContent = msg;
+  el("infoIcon").innerHTML = '<i class="bi '+(icon||"bi-send-check")+'"></i>';
+  infoAfter = after || null;
+  el("infoPopup").classList.remove("hidden");
+}
+function closeInfo(){
+  el("infoPopup").classList.add("hidden");
+  if(infoAfter){ const f = infoAfter; infoAfter = null; f(); }
+}
+
+/* ---------- auth ---------- */
+async function login(){
+  const email = val("loginEmail").toLowerCase(), pw = el("loginPassword").value;
+  if(!email || !pw){ alert("Please enter your email and password."); return; }
+  if(isLocked("login")) return;
+  const h = await hashPw(pw, email);
+  const user = data.users.find(function(u){return u.email===email && u.role===selectedRole && u.hash===h;});
+  if(user){ clearFails("login"); startSession({name:user.name,email:user.email,role:user.role}); return; }
+  if(selectedRole === "Company"){
+    const r = data.requests.find(function(r){return r.email===email && r.hash===h;});
+    if(r && r.status==="pending"){ alert("Your registration request is still pending admin approval."); return; }
+    if(r && r.status==="rejected"){ alert("Your registration request was rejected." + (r.reason ? "\nReason: "+r.reason : "")); return; }
+    if(r && r.status==="revoked"){ alert("This company account has been disabled by the admin."); return; }
+  }
+  failLogin("login");
+  alert("Invalid email or password for the " + selectedRole + " portal.");
+}
+async function adminLogin(){
+  const email = val("adminEmail").toLowerCase(), pw = el("adminPassword").value;
+  if(!email || !pw){ alert("Enter admin email and password."); return; }
+  if(isLocked("admin")) return;
+  const h = await hashPw(pw, email);
+  if(email === ADMIN_EMAIL.toLowerCase() && h === ADMIN_HASH){
+    clearFails("admin"); el("adminPassword").value = "";
+    startSession({name:"Administrator",email:ADMIN_EMAIL.toLowerCase(),role:"Admin"});
+  } else { failLogin("admin"); alert("Access denied."); }
+}
+async function signup(){
+  const name = val("signupName"), email = val("signupEmail").toLowerCase(), pw = el("signupPassword").value;
+  if(!name || !email || !pw){ alert("Please fill in all the fields."); return; }
+  if(!validEmail(email)){ alert("Please enter a valid email address."); return; }
+  if(!strongPw(pw)){ alert("Password must be at least 8 characters and include a letter and a number."); return; }
+  if(email === ADMIN_EMAIL.toLowerCase() || emailTaken(email)){ alert("An account or request with this email already exists."); return; }
+  data.users.push({id:makeId(), name:name, email:email, hash:await hashPw(pw,email), role:"Student"});
+  saveData();
+  alert("Account created successfully!");
+  startSession({name:name,email:email,role:"Student"});
+}
+function emailTaken(email){
+  return data.users.some(function(u){return u.email===email;}) || data.requests.some(function(r){return r.email===email && r.status!=="rejected";});
+}
+async function submitCompanyRequest(){
+  const f = {name:val("cName"), email:val("cEmail").toLowerCase(), pw:el("cPass").value, site:val("cWebsite"), reg:val("cReg").toUpperCase().replace(/\s/g,""), contact:val("cContact"), phone:val("cPhone").replace(/[\s-]/g,""), linkedin:val("cLinkedin"), desc:val("cDesc")};
+  if(Object.keys(f).some(function(k){return !f[k];})){ alert("Please fill in all the fields."); return; }
+  if(!validEmail(f.email)){ alert("Enter a valid official email."); return; }
+  const mailDomain = f.email.split("@")[1];
+  if(FREE_MAIL.indexOf(mailDomain) >= 0){ alert("Please use your official company email, not a free email service."); return; }
+  if(!strongPw(f.pw)){ alert("Password must be at least 8 characters and include a letter and a number."); return; }
+  let host = "";
+  try{ const u = new URL(f.site); if(u.protocol!=="https:" && u.protocol!=="http:") throw 0; host = u.hostname.replace(/^www\./,"").toLowerCase(); }
+  catch(e){ alert("Enter a valid website starting with https://"); return; }
+  const gst = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(f.reg), cin = /^[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/.test(f.reg);
+  if(!gst && !cin){ alert("Enter a valid 15-character GSTIN or 21-character CIN."); return; }
+  if(!/^[6-9]\d{9}$/.test(f.phone)){ alert("Enter a valid 10-digit Indian mobile number."); return; }
+  if(!/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/company\/[\w\-%.]+\/?/i.test(f.linkedin)){ alert("Enter a valid LinkedIn company page URL."); return; }
+  if(f.desc.length < 30){ alert("Describe your company in at least 30 characters."); return; }
+  if(f.email === ADMIN_EMAIL.toLowerCase() || emailTaken(f.email)){ alert("An account or request with this email already exists."); return; }
+  data.requests.push({id:makeId(), name:f.name, email:f.email, hash:await hashPw(f.pw,f.email), site:f.site, reg:f.reg, regType:gst?"GSTIN":"CIN", contact:f.contact, phone:f.phone, linkedin:f.linkedin, desc:f.desc, domainMatch:(mailDomain===host || mailDomain.endsWith("."+host)), status:"pending", reason:"", date:new Date().toLocaleDateString()});
+  saveData();
+  ["cName","cEmail","cPass","cWebsite","cReg","cContact","cPhone","cLinkedin","cDesc"].forEach(function(i){ el(i).value=""; });
+  showInfo("Request Sent!", "Your registration request has been sent to the admin for review. You can log in once it is approved.", "bi-send-check", function(){ toggleAuth("login"); });
+}
+
+/* ---------- session ---------- */
+function startSession(u){
+  try{ sessionStorage.setItem("elvSession", JSON.stringify(u)); }catch(e){}
+  enterApp(u.name, u.email, u.role);
+}
+function restoreSession(){
+  try{
+    const u = JSON.parse(sessionStorage.getItem("elvSession") || "null");
+    if(!u) return false;
+    if(u.role === "Admin"){ if(u.email !== ADMIN_EMAIL.toLowerCase()) return false; }
+    else if(!data.users.some(function(x){return x.email===u.email && x.role===u.role;})) return false;
+    enterApp(u.name, u.email, u.role); return true;
+  }catch(e){ return false; }
+}
+function resetIdle(){
+  clearTimeout(idleTimer);
+  if(!currentUser) return;
+  idleTimer = setTimeout(function(){ alert("You were logged out due to inactivity."); logout(); }, IDLE_MINUTES*60000);
+}
+["click","keydown","touchstart"].forEach(function(e){ document.addEventListener(e, resetIdle, {passive:true}); });
+
+function enterApp(name, email, role){
+  currentUser = {name:name, email:email.toLowerCase()};
+  currentRole = role;
+  document.body.dataset.role = role;
+  showOnly("app");
+  el("topUser").textContent = name;
+  el("roleBadge").textContent = role.toUpperCase();
+  el("avatar").textContent = (name.charAt(0)||"E").toUpperCase();
+  document.querySelectorAll(".nav-btn[data-roles]").forEach(function(b){
+    b.classList.toggle("hidden", b.dataset.roles.split(",").indexOf(role) < 0);
+  });
+  const sel = el("profileInterest");
+  sel.innerHTML = '<option value="">-- Select your career interest --</option>' + INTEREST_NAMES.map(function(n){return '<option>'+esc(n)+'</option>';}).join("");
+  el("newJobInterest").innerHTML = INTEREST_NAMES.map(function(n){return '<option>'+esc(n)+'</option>';}).join("");
+  go(role==="Admin" ? "admin" : role==="Company" ? "company" : "dashboard");
+  resetIdle();
+  if(role === "Admin"){
+    const n = data.requests.filter(function(r){return r.status==="pending";}).length;
+    if(n) showInfo("New company requests", n + " company registration request" + (n>1?"s are":" is") + " waiting for your decision.", "bi-bell");
+  }
+}
+function logout(){
+  currentUser = null; currentRole = ""; document.body.dataset.role = "";
+  clearTimeout(idleTimer);
+  try{ sessionStorage.removeItem("elvSession"); }catch(e){}
+  el("loginPassword").value = ""; el("adminPassword").value = "";
+  showLanding();
+}
+function toggleSidebar(){ el("sidebar").classList.toggle("open"); }
+
+const pageTitles = {dashboard:"Dashboard",profile:"My Profile",skills:"My Skills",roadmap:"Career Roadmap",jobs:"Explore Jobs",resume:"Resume Review",company:"Company Portal",admin:"Admin Panel"};
+const allowedPages = {Student:["dashboard","profile","skills","roadmap","jobs","resume"], Company:["company","profile"], Admin:["admin"]};
+function go(page){
+  if(!currentUser || !el(page)) return;
+  if((allowedPages[currentRole]||[]).indexOf(page) < 0){ page = allowedPages[currentRole][0]; }
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+  el(page).classList.add("active");
+  document.querySelectorAll(".nav-btn[data-page]").forEach(function(b){ b.classList.toggle("active", b.dataset.page===page); });
+  el("topTitle").textContent = pageTitles[page] || "ELEVORA";
+  el("sidebar").classList.remove("open");
+  refresh(page);
+}
+
+/* ---------- profile + interest suggestions ---------- */
+function loadProfileForm(){
+  if(currentRole === "Admin") return;
+  el("profileName").value = currentUser.name;
+  el("profileEmail").value = currentUser.email;
+  if(currentRole === "Student"){
+    const p = me().profile;
+    el("profileEducation").value = p.education || "";
+    el("profileCollege").value = p.college || "";
+    el("profileLocation").value = p.location || "";
+    el("profileInterest").value = INTERESTS[p.interest] ? p.interest : "";
+  }
+}
+function saveProfile(){
+  const name = val("profileName");
+  if(!name){ alert("Name is required."); return; }
+  const u = data.users.find(function(x){return x.email===currentUser.email;});
+  if(u) u.name = name;
+  currentUser.name = name;
+  if(currentRole === "Student"){
+    const p = me().profile;
+    p.education = val("profileEducation"); p.college = val("profileCollege"); p.location = val("profileLocation");
+    p.interest = el("profileInterest").value;
+  }
+  try{ const s = JSON.parse(sessionStorage.getItem("elvSession")); s.name = name; sessionStorage.setItem("elvSession", JSON.stringify(s)); }catch(e){}
+  el("topUser").textContent = name; el("avatar").textContent = name.charAt(0).toUpperCase();
+  saveData(); refresh("profile");
+  alert("Profile updated successfully!");
+}
+function changeInterest(){
+  me().profile.interest = el("profileInterest").value;
+  saveData(); renderSuggestions();
+}
+function hasSkill(n){ return me().skills.some(function(s){return s.name.toLowerCase()===n.toLowerCase();}); }
+function skillSuggestHTML(){
+  const i = myInterest();
+  if(!i) return '<div class="empty">Select your Career Interest in <a class="teal" style="cursor:pointer" onclick="go(\'profile\')">My Profile</a> to get skill suggestions.</div>';
+  const list = INTERESTS[i].skills;
+  const chips = list.map(function(s,idx){
+    return hasSkill(s) ? '<span class="chip have"><i class="bi bi-check2"></i> '+esc(s)+'</span>'
+      : '<span class="chip">'+esc(s)+'<button title="Add skill" onclick="addRecSkill('+idx+')">+</button></span>';
+  }).join("");
+  return '<p>Recommended for <strong class="teal">'+esc(i)+'</strong>:</p><div class="chips">'+chips+'</div><div class="action-row"><button class="small-btn" onclick="addAllRecSkills()">Add all missing skills</button></div>';
+}
+function taskSuggestHTML(){
+  const i = myInterest();
+  if(!i) return '<div class="empty">Select your Career Interest in <a class="teal" style="cursor:pointer" onclick="go(\'profile\')">My Profile</a> to get roadmap tasks.</div>';
+  const items = INTERESTS[i].tasks.map(function(t,idx){
+    const has = me().tasks.some(function(x){return x.name===t;});
+    return '<div class="item"><div><strong>'+esc(t)+'</strong></div><button class="small-btn" '+(has?'disabled':'onclick="addRecTask('+idx+')"')+'>'+(has?'Added':'Add to Roadmap')+'</button></div>';
+  }).join("");
+  return items + '<div class="action-row"><button class="small-btn" onclick="addAllRecTasks()">Add all tasks</button></div>';
+}
+function renderSuggestions(){
+  el("profSkillSuggest").innerHTML = skillSuggestHTML();
+  el("profTaskSuggest").innerHTML = taskSuggestHTML();
+  el("skillSuggest").innerHTML = skillSuggestHTML();
+  el("taskSuggest").innerHTML = taskSuggestHTML();
+  renderGap();
+}
+function addRecSkill(idx){ const n = INTERESTS[myInterest()].skills[idx]; if(n && !hasSkill(n)) me().skills.push({id:makeId(),name:n,level:"Beginner"}); saveData(); refresh(); }
+function addAllRecSkills(){ INTERESTS[myInterest()].skills.forEach(function(n){ if(!hasSkill(n)) me().skills.push({id:makeId(),name:n,level:"Beginner"}); }); saveData(); refresh(); }
+function addRecTask(idx){ const t = INTERESTS[myInterest()].tasks[idx]; if(t && !me().tasks.some(function(x){return x.name===t;})) me().tasks.push({id:makeId(),name:t,done:false}); saveData(); refresh(); }
+function addAllRecTasks(){ INTERESTS[myInterest()].tasks.forEach(function(t){ if(!me().tasks.some(function(x){return x.name===t;})) me().tasks.push({id:makeId(),name:t,done:false}); }); saveData(); refresh(); }
+function gapPercent(){
+  const i = myInterest(); if(!i) return {pct:0,have:[],miss:[]};
+  const list = INTERESTS[i].skills;
+  const have = list.filter(hasSkill), miss = list.filter(function(s){return !hasSkill(s);});
+  return {pct:Math.round(have.length/list.length*100), have:have, miss:miss};
+}
+function renderGap(){
+  const i = myInterest(), g = gapPercent();
+  if(!i){ el("gapPanel").innerHTML = '<div class="empty">Choose a career interest in your profile to see your skill gap.</div>'; return; }
+  el("gapPanel").innerHTML = '<p>Match for <strong class="teal">'+esc(i)+'</strong></p><h1 class="gradient-text" style="font-size:34px;margin-top:6px">'+g.pct+'%</h1><div class="progress"><span style="width:'+g.pct+'%"></span></div><p style="margin-top:12px">Skills to learn: '+(g.miss.length ? esc(g.miss.join(", ")) : "None - great job!")+'</p>';
+}
+
+/* ---------- skills ---------- */
+function addSkill(){
+  const name = val("skillName"), level = el("skillLevel").value;
+  if(!name){ alert("Please enter a skill name."); return; }
+  if(hasSkill(name)){ alert("You already added this skill."); return; }
+  me().skills.push({id:makeId(),name:name,level:level});
+  el("skillName").value = ""; saveData(); refresh();
+}
+function deleteSkill(id){ me().skills = me().skills.filter(function(s){return s.id!==id;}); saveData(); refresh(); }
+function updateSkill(id, level){
+  if(["Beginner","Intermediate","Advanced"].indexOf(level)<0) return;
+  const s = me().skills.find(function(x){return x.id===id;}); if(s) s.level = level; saveData();
+}
+function renderSkills(){
+  const c = el("skillList"), skills = me().skills;
+  if(!skills.length){ c.innerHTML = '<div class="empty">No skills added yet.</div>'; return; }
+  c.innerHTML = skills.map(function(s){
+    return '<div class="item"><div><strong>'+esc(s.name)+'</strong><small>Proficiency level</small></div><div class="item-actions"><select onchange="updateSkill('+s.id+',this.value)" style="background:#11111d;color:#fff;border:1px solid var(--border);padding:8px;border-radius:8px">'+
+      ["Beginner","Intermediate","Advanced"].map(function(l){return '<option'+(s.level===l?' selected':'')+'>'+l+'</option>';}).join("")+
+      '</select><button class="small-btn danger-btn" onclick="deleteSkill('+s.id+')"><i class="bi bi-trash"></i></button></div></div>';
+  }).join("");
+}
+
+/* ---------- roadmap ---------- */
+function addTask(){
+  const name = val("taskName"); if(!name){ alert("Please enter a task."); return; }
+  me().tasks.push({id:makeId(),name:name,done:false}); el("taskName").value = ""; saveData(); refresh();
+}
+function toggleTask(id){ const t = me().tasks.find(function(x){return x.id===id;}); if(t) t.done = !t.done; saveData(); refresh(); }
+function deleteTask(id){ me().tasks = me().tasks.filter(function(t){return t.id!==id;}); saveData(); refresh(); }
+function renderTasks(){
+  const c = el("taskList"), tasks = me().tasks;
+  if(!tasks.length){ c.innerHTML = '<div class="empty">No roadmap tasks yet.</div>'; return; }
+  c.innerHTML = tasks.map(function(t){
+    return '<div class="item"><div style="display:flex;align-items:center;gap:12px"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+t.id+')" style="accent-color:#9875ff;width:17px;height:17px"><div><strong style="'+(t.done?'text-decoration:line-through;color:#888':'')+'">'+esc(t.name)+'</strong><small>'+(t.done?'Completed':'Pending')+'</small></div></div><button class="small-btn danger-btn" onclick="deleteTask('+t.id+')"><i class="bi bi-trash"></i></button></div>';
+  }).join("");
+}
+
+/* ---------- jobs ---------- */
+function postJob(){
+  if(currentRole !== "Company"){ alert("Only approved company accounts can publish jobs."); return; }
+  const title = val("newJobTitle"), type = el("newJobType").value, loc = val("newJobLocation"), interest = el("newJobInterest").value;
+  if(!title || !loc){ alert("Please fill in all job details."); return; }
+  if(INTEREST_NAMES.indexOf(interest) < 0 || ["Internship","Full-time"].indexOf(type) < 0) return;
+  data.jobs.push({id:makeId(), title:title, company:currentUser.name, type:type, location:loc, interest:interest, owner:currentUser.email});
+  el("newJobTitle").value = ""; el("newJobLocation").value = "";
+  saveData(); refresh(); alert("Job opportunity published!");
+}
+function deleteJob(id){
+  const j = data.jobs.find(function(x){return x.id===id;});
+  if(!j || (currentRole!=="Admin" && j.owner!==currentUser.email)){ alert("You can only remove opportunities posted by your account."); return; }
+  data.jobs = data.jobs.filter(function(x){return x.id!==id;}); saveData(); refresh();
+}
+function applyJob(id){
+  if(currentRole !== "Student") return;
+  if(data.applied.some(function(a){return a.jobId===id && a.email===currentUser.email;})){ alert("You have already applied."); return; }
+  data.applied.push({jobId:id, email:currentUser.email}); saveData(); refresh(); alert("Your application has been recorded!");
+}
+function renderJobs(){
+  if(currentRole !== "Student") return;
+  const search = el("jobSearch").value.toLowerCase(), filter = el("jobFilter").value, mine = myInterest();
+  let jobs = data.jobs.filter(function(j){
+    return (j.title+" "+j.company+" "+j.location).toLowerCase().indexOf(search) >= 0 && (filter==="All" || j.type===filter);
+  });
+  jobs.sort(function(a,b){ return (b.interest===mine&&mine?1:0) - (a.interest===mine&&mine?1:0); });
+  if(!jobs.length){ el("jobList").innerHTML = '<div class="empty">No matching opportunities found.</div>'; return; }
+  el("jobList").innerHTML = jobs.map(function(j){
+    const applied = data.applied.some(function(a){return a.jobId===j.id && a.email===currentUser.email;});
+    const rec = mine && j.interest===mine;
+    return '<div class="item"><div><strong>'+esc(j.title)+'</strong><small>'+esc(j.company)+' · '+esc(j.location)+'</small><span class="tag">'+esc(j.type)+'</span><span class="tag warn">'+esc(j.interest||"General")+'</span>'+(rec?'<span class="tag rec"><i class="bi bi-stars"></i> Recommended for you</span>':'')+'</div><button class="small-btn" onclick="applyJob('+j.id+')" '+(applied?'disabled':'')+'>'+(applied?'Applied':'Apply Now')+'</button></div>';
+  }).join("");
+}
+function renderCompanyJobs(){
+  if(currentRole !== "Company") return;
+  el("newJobCompany").value = currentUser.name;
+  const own = data.jobs.filter(function(j){return j.owner===currentUser.email;});
+  el("companyJobs").innerHTML = own.length ? own.map(function(j){
+    return '<div class="item"><div><strong>'+esc(j.title)+'</strong><small>'+esc(j.location)+' · '+esc(j.type)+' · '+esc(j.interest||"")+'</small></div><button class="small-btn danger-btn" onclick="deleteJob('+j.id+')"><i class="bi bi-trash"></i></button></div>';
+  }).join("") : '<div class="empty">You have not published any opportunities yet.</div>';
+}
+
+/* ---------- resume ---------- */
+function reviewResume(){
+  const text = val("resumeText");
+  if(text.length < 20){ alert("Please paste more resume content."); return; }
+  const i = myInterest();
+  const keywords = COMMON_KW.concat(i ? INTERESTS[i].kw : ["html","css","javascript","java","python","sql"]);
+  const lower = text.toLowerCase();
+  const found = keywords.filter(function(k){return lower.indexOf(k)>=0;});
+  const missing = keywords.filter(function(k){return lower.indexOf(k)<0;});
+  const score = Math.round(found.length/keywords.length*100);
+  el("resumeResult").innerHTML = '<div class="panel" style="margin-top:20px"><h3>Resume Keyword Coverage'+(i?' for '+esc(i):'')+'</h3><h1 class="gradient-text" style="font-size:38px">'+score+'%</h1><div class="progress"><span style="width:'+score+'%"></span></div><p style="margin-top:15px">Found ('+found.length+'/'+keywords.length+'): '+(found.length?esc(found.join(", ")):"none")+'</p><p style="margin-top:10px">Consider adding: '+(missing.length?esc(missing.join(", ")):"Great coverage!")+'</p></div>';
+}
+
+/* ---------- dashboard ---------- */
+function updateDashboard(){
+  if(currentRole !== "Student") return;
+  const m = me(), g = gapPercent(), done = m.tasks.filter(function(t){return t.done;}).length;
+  el("welcomeName").textContent = currentUser.name;
+  el("statSkills").textContent = m.skills.length;
+  el("statTasks").textContent = done;
+  el("statJobs").textContent = data.jobs.length;
+  el("statApplied").textContent = data.applied.filter(function(a){return a.email===currentUser.email;}).length;
+  const prog = m.tasks.length ? Math.round(done/m.tasks.length*100) : 0;
+  el("progressText").textContent = prog+"%"; el("progressBar").style.width = prog+"%";
+  el("gapText").textContent = g.pct+"%"; el("gapBar").style.width = g.pct+"%";
+  el("dashInterest").textContent = myInterest() ? "Career interest: "+myInterest() : "Set your career interest in My Profile for personalised suggestions.";
+  const t = m.tasks.slice(0,4);
+  el("dashboardTasks").innerHTML = t.length ? t.map(function(x){return '<div class="item"><div><strong>'+esc(x.name)+'</strong><small>'+(x.done?"Completed":"Pending")+'</small></div><span class="tag">'+(x.done?"Done":"In Progress")+'</span></div>';}).join("") : '<div class="empty">Your roadmap is empty. Add a task to get started.</div>';
+}
+
+/* ---------- admin ---------- */
+function requestCard(r, withActions){
+  const checks = '<span class="tag">'+esc(r.regType)+': '+esc(r.reg)+'</span><span class="tag '+(r.domainMatch?'':'warn')+'">'+(r.domainMatch?'Email matches website domain':'Email domain differs from website')+'</span>';
+  return '<div class="item"><div><strong>'+esc(r.name)+'</strong><small>Email: '+esc(r.email)+' · Contact: '+esc(r.contact)+' ('+esc(r.phone)+')<br>Website: '+esc(r.site)+'<br>LinkedIn: '+esc(r.linkedin)+'<br>'+esc(r.desc)+'<br>Requested: '+esc(r.date)+'</small>'+checks+'</div>'+
+    (withActions?'<div class="item-actions"><button class="small-btn ok-btn" onclick="approveRequest('+r.id+')">Approve</button><button class="small-btn danger-btn" onclick="rejectRequest('+r.id+')">Reject</button></div>':
+    '<button class="small-btn danger-btn" onclick="revokeCompany('+r.id+')">Revoke</button>')+'</div>';
+}
+function updateAdmin(){
+  if(currentRole !== "Admin") return;
+  const pend = data.requests.filter(function(r){return r.status==="pending";});
+  const appr = data.requests.filter(function(r){return r.status==="approved";});
+  const pb = el("pendBadge"); pb.textContent = pend.length; pb.classList.toggle("hidden", !pend.length);
+  el("adminUsers").textContent = data.users.length;
+  el("adminPending").textContent = pend.length;
+  el("adminJobs").textContent = data.jobs.length;
+  el("adminApps").textContent = data.applied.length;
+  el("pendingList").innerHTML = pend.length ? pend.map(function(r){return requestCard(r,true);}).join("") : '<div class="empty">No pending requests.</div>';
+  el("approvedList").innerHTML = appr.length ? appr.map(function(r){return requestCard(r,false);}).join("") : '<div class="empty">No approved companies yet.</div>';
+  el("adminJobList").innerHTML = data.jobs.length ? data.jobs.map(function(j){return '<div class="item"><div><strong>'+esc(j.title)+'</strong><small>'+esc(j.company)+' · '+esc(j.location)+' · '+esc(j.type)+'</small></div><button class="small-btn danger-btn" onclick="deleteJob('+j.id+')"><i class="bi bi-trash"></i></button></div>';}).join("") : '<div class="empty">No jobs listed.</div>';
+}
+function adminOnly(){ if(currentRole !== "Admin"){ alert("Admin access required."); return false; } return true; }
+function approveRequest(id){
+  if(!adminOnly()) return;
+  const r = data.requests.find(function(x){return x.id===id;}); if(!r) return;
+  if(!confirm("Approve "+r.name+"? Verify the GST/CIN number on the official government portal first.")) return;
+  r.status = "approved";
+  data.users.push({id:makeId(), name:r.name, email:r.email, hash:r.hash, role:"Company"});
+  saveData(); refresh();
+}
+function rejectRequest(id){
+  if(!adminOnly()) return;
+  const r = data.requests.find(function(x){return x.id===id;}); if(!r) return;
+  const reason = prompt("Reason for rejection (shown to the company):"); if(reason === null) return;
+  r.status = "rejected"; r.reason = reason.slice(0,200); saveData(); refresh();
+}
+function revokeCompany(id){
+  if(!adminOnly()) return;
+  const r = data.requests.find(function(x){return x.id===id;}); if(!r || !confirm("Disable "+r.name+" and remove its jobs?")) return;
+  r.status = "revoked";
+  data.users = data.users.filter(function(u){return u.email!==r.email;});
+  data.jobs = data.jobs.filter(function(j){return j.owner!==r.email;});
+  saveData(); refresh();
+}
+async function resetAll(){
+  if(!adminOnly()) return;
+  if(prompt('Type RESET to delete ALL data (users, requests, jobs):') !== "RESET") return;
+  data = blank(); await seedAccounts(); saveData(); refresh(); alert("All data cleared.");
+}
+
+/* ---------- refresh ---------- */
+function refresh(){
+  if(!currentUser) return;
+  if(currentRole === "Student"){
+    loadProfileForm(); renderSkills(); renderTasks(); renderJobs(); renderSuggestions(); updateDashboard();
+  } else if(currentRole === "Company"){
+    loadProfileForm(); renderCompanyJobs();
+  } else if(currentRole === "Admin"){
+    updateAdmin();
+  }
+}
+
+/* ---------- startup ---------- */
+window.addEventListener("unhandledrejection", function(e){ alert("Something went wrong: " + (e.reason && e.reason.message ? e.reason.message : e.reason)); });
+(async function(){
+  try{ cleanData(); await seedAccounts(); }catch(e){ console.error(e); }
+  try{ if(!restoreSession()) showLanding(); }catch(e){ showLanding(); }
+})();
+</script>
+</body>
+</html>
